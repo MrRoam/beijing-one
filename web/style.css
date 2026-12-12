@@ -111,3 +111,9 @@ body[data-scene="clouds"] .scene-shade{background:linear-gradient(180deg,#e0edf8
 }
 @media(max-height:500px) and (min-width:701px){.header{top:18px}.stage-footer{bottom:12px;padding-top:8px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+#show-film{margin-left:auto;white-space:nowrap}
+#film{width:min(94vw,1280px,calc((100svh - 120px)*1.7777));background:#101419}
+#film video{display:block;width:100%;aspect-ratio:16/9;background:black}
+#film .panel-heading{padding:6px 16px;font-size:13px}
+@media(max-width:600px){.header{gap:5px}#show-film{padding-left:0}}

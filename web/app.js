@@ -24,9 +24,13 @@ function fail(error){
 $('#retry').addEventListener('click',()=>location.reload());
 
 // 资料与控制面板使用原生 dialog，支持 Escape、焦点约束和关闭后焦点恢复。
-for(const [buttonId,dialogId] of [['#open-info','#info-dialog'],['#open-controls','#controls-dialog']]){
+for(const [buttonId,dialogId] of [['#show-film','#film'],['#open-info','#info-dialog'],['#open-controls','#controls-dialog']]){
   const button=$(buttonId),dialog=$(dialogId);
-  button.addEventListener('click',()=>dialog.showModal());
+  button.addEventListener('click',()=>{
+    dialog.showModal();
+    dialog.querySelector('video')?.play().catch(()=>{});
+  });
+  dialog.addEventListener('close',()=>dialog.querySelector('video')?.pause());
   dialog.querySelector('[data-close]').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{
     if(event.target!==dialog)return;
@@ -170,7 +174,7 @@ try{
   controls.addEventListener('change',()=>{needsRender=true;});
   controls.addEventListener('start',()=>{cameraTransition=null;setPlaying(false);});
   world=createWorld(renderer,scene,mobile);
-  const gltf=await new GLTFLoader().loadAsync('../models/beijing-one.glb',progress=>{
+  const gltf=await new GLTFLoader().loadAsync('../models/studio.glb',progress=>{
     if(progress.total)loading.textContent=`正在载入模型… ${Math.round(progress.loaded/progress.total*100)}%`;
   });
   if(failed)throw new Error('WebGL unavailable during model loading');
@@ -180,7 +184,7 @@ try{
       object.castShadow=true;object.receiveShadow=true;
       for(const material of Array.isArray(object.material)?object.material:[object.material])material.fog=false;
       const positions=object.geometry.attributes.position;
-      for(let i=0;i<positions.count;i++)fitPoints.push(new THREE.Vector3().fromBufferAttribute(positions,i).applyMatrix4(object.matrixWorld));
+      for(let i=0;i<positions.count;i+=Math.ceil(positions.count/320))fitPoints.push(new THREE.Vector3().fromBufferAttribute(positions,i).applyMatrix4(object.matrixWorld));
     }
     if(object.name==='Propeller_L'||object.name==='Propeller_R')propellers.push(object);
     if(object.name.startsWith('Gear_'))gear.push(object);

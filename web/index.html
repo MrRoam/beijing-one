@@ -6,7 +6,7 @@
   <title>北京一号 · 三维展馆</title>
   <meta name="description" content="北航北京一号轻型旅客机的非官方数字外观复原。探索三维模型，下载网站展示与1:72打印文件。">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ad342b'/%3E%3Cpath d='M8 34L28 29L30 9H34L36 29L56 34V39L36 35L35 49L43 53V56L32 53L21 56V53L29 49L28 35L8 39Z' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=film2">
   <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body data-scene="night">
@@ -20,6 +20,7 @@
     <div class="scene-transition" id="scene-transition" aria-hidden="true"></div>
     <header class="header">
       <div class="identity"><h1 id="title">北京一号<span>1958</span></h1><p>数字外观复原</p></div>
+      <button class="menu-button" id="show-film" aria-haspopup="dialog" aria-controls="film">▶　4K 短片</button>
       <button class="menu-button" id="open-info" aria-label="资料与下载" aria-haspopup="dialog" aria-controls="info-dialog"><span>资料与下载</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 16h14"/></svg></button>
     </header>
     <div class="load-status"><p id="loading" role="status">正在载入模型…</p><button id="retry" hidden>重新载入</button></div>
@@ -63,8 +64,8 @@
       <div class="section-label"><span>02 / 把它带走</span><span>DISPLAY & MAKE</span></div>
       <div class="download-heading"><h2 id="download-title">屏幕里探索，<br>桌面上相见。</h2><p>展示模型与打印套件各自适配，<br>共用同一份外形基础。</p></div>
       <div class="download-list">
-        <a href="../models/beijing-one.glb" download><span class="file-type">GLB</span><span class="file-label">网页展示模型<small>含材质、独立螺旋桨节点</small></span><span class="file-action">下载 ↗</span></a>
-        <a href="../models/beijing-one.blend" download><span class="file-type">BLEND</span><span class="file-label">可编辑源模型<small>Blender 5.0 · 含灯光与相机</small></span><span class="file-action">下载 ↗</span></a>
+        <a href="../models/studio.glb" download><span class="file-type">GLB</span><span class="file-label">网页展示模型<small>含材质、独立螺旋桨节点</small></span><span class="file-action">下载 ↗</span></a>
+        <a href="../models/studio.blend" download><span class="file-type">BLEND</span><span class="file-label">可编辑源模型<small>Blender 5.0 · 含灯光与相机</small></span><span class="file-action">下载 ↗</span></a>
         <a href="../beijing-one-print-kit.zip" download><span class="file-type">1:72</span><span class="file-label">分件打印套件<small>STL、通用 3MF、底座与配合试片</small></span><span class="file-action">下载 ↗</span></a>
         <a href="../docs/打印与装配说明.md" download><span class="file-type">GUIDE</span><span class="file-label">打印与装配说明<small>零件编号、装配顺序与试打建议</small></span><span class="file-action">下载 ↗</span></a>
       </div>
@@ -72,6 +73,10 @@
     </section>
     </div>
   </dialog>
-  <script type="module" src="app.js"></script>
+  <dialog id="film" aria-label="北京一号 4K 展示短片">
+    <div class="panel-heading"><strong>北京一号　·　4K　15 秒</strong><button data-close aria-label="关闭短片">×</button></div>
+    <video controls playsinline preload="none" poster="../previews/film.jpg" src="flight.mp4"></video>
+  </dialog>
+  <script type="module" src="app.js?v=film2"></script>
 </body>
 </html>
